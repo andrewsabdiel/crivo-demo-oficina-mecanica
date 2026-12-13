@@ -1,0 +1,484 @@
+/* Celular do Paulo (prancha OrcamentoCliente) e o acompanhamento depois da aprovação
+   (prancha Acompanhamento). Usa só os tokens do tema da demonstração; a paleta própria do
+   .dc.html era limitação do editor. Não depende de estar em tela de celular: também aparece
+   na moldura de aparelho da tela do computador. Texto com no mínimo 12 px. */
+
+.cel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--base);
+  color: var(--tx);
+  font: 400 15px/1.5 var(--inter);
+  text-align: left;
+  transition: color 0.6s ease, background-color 0.6s ease;
+}
+
+/* Fotografia da oficina atrás do app, dia e noite empilhados como na cena da página. */
+.foto {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 74% 50%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.fotoNoite::after {
+  background: linear-gradient(180deg, rgba(7, 8, 10, 0.45) 0%, rgba(7, 8, 10, 0.2) 35%, rgba(7, 8, 10, 0.55) 100%);
+}
+
+.visivel {
+  opacity: 1;
+}
+
+.rolagem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  animation: troca 0.24s ease backwards;
+}
+
+.rolagem::-webkit-scrollbar {
+  display: none;
+}
+
+div.rolagem:focus-visible {
+  outline-offset: -3px;
+}
+
+@keyframes troca {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- topo e barra do app */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--barra);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid var(--gb);
+}
+
+.marcaIcone {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: var(--tx);
+}
+
+.marcaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.marcaNome {
+  font: 700 13px/1 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.marcaSub {
+  font: 600 12px/1 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--mt);
+}
+
+.topoPlaca {
+  margin-left: auto;
+}
+
+.barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 18px;
+  background: var(--barra);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-top: 1px solid var(--gb);
+}
+
+.resumo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resumo > span {
+  font-size: 13px;
+  color: var(--mt);
+}
+
+.resumo > strong {
+  font: 500 22px/1 var(--archivo);
+  font-stretch: 115%;
+  white-space: nowrap;
+}
+
+button.aprovar {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  letter-spacing: 0.16em;
+}
+
+.erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--tx);
+}
+
+.erro svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--st-vencido);
+}
+
+/* ---------------------------------------------------------------- conteúdo */
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 14px 20px;
+}
+
+.rotulo {
+  font: 600 12px/1.35 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mt);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 20px;
+}
+
+h2.titulo {
+  font: 300 30px/1.08 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: -0.01em;
+}
+
+h2.titulo:focus-visible {
+  outline-offset: 4px;
+}
+
+.carro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.carro > span:last-child {
+  font-size: 13px;
+  color: var(--mt);
+}
+
+.recado {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ln);
+}
+
+.pessoaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pessoaNome {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pessoaSub {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--mt);
+}
+
+img.fotoPastilha {
+  height: 132px;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+h3.grupoTitulo {
+  padding: 16px 18px 12px;
+}
+
+label.item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--ln);
+  cursor: pointer;
+}
+
+.item input {
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--acc);
+  cursor: pointer;
+}
+
+.itemTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.itemNome {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.itemPorque {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--mt);
+}
+
+.itemValor {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nota {
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--ln);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mt);
+}
+
+/* ---------------------------------------------------------------- acompanhamento */
+
+.heroPronto {
+  border-color: rgba(34, 165, 90, 0.55);
+}
+
+.selo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 3px;
+  color: #fff;
+}
+
+.seloServico {
+  background: var(--acc);
+}
+
+.seloPronto {
+  background: var(--st-pronto);
+}
+
+ol.etapas {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.etapas li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.marco {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  background: var(--ln);
+}
+
+.feito .marco {
+  background: var(--st-pronto);
+}
+
+.atual .marco {
+  background: var(--acc);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 25%, transparent);
+}
+
+.atualPronto .marco {
+  background: var(--st-pronto);
+  box-shadow: 0 0 0 4px rgba(34, 165, 90, 0.25);
+}
+
+.etapas li.atual,
+.etapas li.atualPronto {
+  font-weight: 700;
+}
+
+.etapaHora {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mt);
+  white-space: nowrap;
+}
+
+.linhaItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--ln);
+  font-size: 14.5px;
+}
+
+.linhaItem > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.linhaItem > strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  color: #fff;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--ln);
+}
+
+.total > span {
+  font-size: 13px;
+  color: var(--mt);
+}
+
+.total > strong {
+  font: 500 22px/1 var(--archivo);
+  font-stretch: 115%;
+  white-space: nowrap;
+}
+
+p.adiados {
+  padding: 16px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--aviso-borda);
+  background: var(--aviso-fundo);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.endereco {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 18px 16px;
+}
+
+.endereco > span:nth-child(2) {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.endereco > span:last-child {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mt);
+}
+
+button.rever {
+  align-self: flex-start;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cel,
+  .foto {
+    transition: none;
+  }
+
+  .rolagem {
+    animation: none;
+  }
+}

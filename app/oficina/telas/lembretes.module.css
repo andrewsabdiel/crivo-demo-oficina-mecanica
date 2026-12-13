@@ -1,0 +1,525 @@
+/* Lembretes — layout da prancha Lembretes da prévia v3. As peças comuns (vidro, rótulo, botão,
+   chip, bolha) vêm de oficina.module.css; aqui só o que é desta tela. Onde uma regra daqui
+   muda algo que uma classe comum também define, o seletor leva duas classes para não depender
+   da ordem dos arquivos de CSS. */
+
+/* ---------------------------------------------------------------- abertura */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  padding-top: 64px;
+}
+
+.hero .h1 {
+  margin: 22px 0 0;
+  font: 300 clamp(48px, 6.2vw, 84px) / 0.95 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: -0.02em;
+}
+
+.hero .resumo {
+  margin: 18px 0 0;
+  max-width: 540px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--mt);
+}
+
+/* ---------------------------------------------------------------- lista × coluna da mensagem */
+
+.corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  gap: 40px;
+  align-items: start;
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lista .grupoTitulo {
+  color: var(--tx);
+  scroll-margin-top: 96px;
+}
+
+/* O número fica sobre a foto (no Hoje, em cima da coluna escura do elevador): o vidro da
+   etiqueta garante a leitura nos dois temas. */
+.lista .qtd {
+  padding: 4px 8px;
+  font-size: 26px;
+}
+
+.itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- cartão de lembrete */
+
+.cartao {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  grid-template-areas: "foto texto lado";
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  padding: 18px 22px;
+  text-align: left;
+  color: var(--tx);
+  font: inherit;
+  scroll-margin: 96px 0 104px;
+}
+
+/* Contorno do cartão em destaque na luz da foto do fundo, como na prancha de veículos. */
+.cartao.escolhido {
+  border-color: var(--luz-fundo);
+  box-shadow: var(--hl), 0 0 0 1px var(--luz-fundo), var(--gs);
+}
+
+/* Já avisado e fora de foco: some um pouco. O texto secundário passa a usar a cor principal
+   para continuar legível com a opacidade menor. */
+.cartao.feito:not(.escolhido) {
+  opacity: 0.6;
+  --mt: var(--tx);
+}
+
+.cartao.feito:not(.escolhido):hover {
+  opacity: 0.85;
+}
+
+.foto {
+  grid-area: foto;
+}
+
+.texto {
+  grid-area: texto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nomeLinha {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+
+.nome {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.carro {
+  font-size: 12.5px;
+  color: var(--mt);
+}
+
+.motivo {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.lado {
+  grid-area: lado;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.quando {
+  font-size: 12px;
+  color: var(--mt);
+}
+
+/* ---------------------------------------------------------------- estados vazios */
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 30px 30px 28px;
+}
+
+.vazioIcone {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 3px;
+  border: 1px solid var(--ln);
+  background: var(--g2);
+  color: var(--st-pronto);
+}
+
+.vazio .vazioTitulo {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.vazioTexto {
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mt);
+}
+
+.vazio .vazioLnk {
+  min-height: 32px;
+  padding-top: 6px;
+}
+
+.semNada {
+  padding: 4px 0;
+  max-width: 560px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mt);
+}
+
+/* ---------------------------------------------------------------- mensagem pronta */
+
+.coluna {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.painelBloco {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.etiqueta {
+  align-self: flex-start;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 28px;
+  animation: surgir 0.22s ease both;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pessoaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pessoaTexto .pessoaNome {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fone {
+  font-size: 13px;
+  color: var(--mt);
+}
+
+.celTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.msg {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.rodape {
+  display: block;
+  margin-top: 10px;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--mt);
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acoes .whats {
+  height: 52px;
+}
+
+.acoes .marcar {
+  border-color: var(--ln);
+}
+
+.acoes .marcar:hover {
+  border-color: var(--acc);
+}
+
+.feitoCaixa {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(34, 165, 90, 0.45);
+  background: rgba(34, 165, 90, 0.12);
+}
+
+.feitoSelo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: var(--st-pronto);
+  color: #fff;
+}
+
+.feitoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.feitoTexto strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.feitoTexto span {
+  font-size: 12.5px;
+  color: var(--mt);
+}
+
+.feitoCaixa .desfazer {
+  min-height: 32px;
+  padding: 0 2px;
+  font-size: 10px;
+}
+
+.nota {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mt);
+}
+
+/* ---------------------------------------------------------------- lembretes automáticos */
+
+.regras {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px 26px 14px;
+}
+
+.regras .regrasTitulo {
+  margin-bottom: 10px;
+}
+
+.regras .regra {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--ln);
+  background: none;
+  color: var(--tx);
+  text-align: left;
+  cursor: pointer;
+}
+
+.regraTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.regraTexto strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.regraTexto span {
+  font-size: 12.5px;
+  color: var(--mt);
+}
+
+/* Interruptor quadrado da prévia: laranja e ligado à direita; desligado, só o contorno. */
+.trilho {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  border: 1px solid var(--mt);
+  background: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.trilho::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--mt);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.regra[aria-checked="true"] .trilho {
+  border-color: var(--acc);
+  background: var(--acc);
+}
+
+.regra[aria-checked="true"] .trilho::after {
+  transform: translateX(14px);
+  background: #fff;
+}
+
+.regra:hover .trilho {
+  border-color: var(--acc);
+}
+
+.regras .regrasNota {
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--ln);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mt);
+}
+
+/* ---------------------------------------------------------------- larguras menores */
+
+/* Entre o celular e a mesa larga: coluna da mensagem mais estreita e o cartão em duas linhas. */
+@media (max-width: 1179px) {
+  .corpo {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 32px;
+  }
+
+  .cartao {
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-areas:
+      "foto texto"
+      "foto lado";
+    gap: 12px 16px;
+    align-items: start;
+    padding: 16px 18px;
+  }
+
+  .lado {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .painel {
+    padding: 22px;
+  }
+}
+
+/* Celular: uma coluna só. A mensagem desce para baixo da pessoa escolhida (no JSX) e as
+   regras vêm depois da lista. A âncora de rolagem do navegador fica desligada porque a tela
+   mesma segura o cartão tocado no lugar. */
+@media (max-width: 820px) {
+  .tela {
+    overflow-anchor: none;
+  }
+
+  .hero {
+    padding-top: 36px;
+  }
+
+  .corpo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .coluna {
+    position: static;
+  }
+
+  .painel {
+    padding: 20px 18px;
+  }
+
+  .vazio {
+    padding: 24px 20px 22px;
+  }
+
+  .regras {
+    padding: 18px 18px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painel {
+    animation: none;
+  }
+
+  .trilho,
+  .trilho::after {
+    transition: none;
+  }
+}

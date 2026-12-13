@@ -1,0 +1,199 @@
+/* Diálogo "Nova entrada" — prancha de diálogos e estados da prévia v3. Seletores com duas
+   classes onde a regra muda algo que uma classe comum (campo, rot, btn) também define. */
+
+.form {
+  --erro: #b42318;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+:global([data-modo="escuro"]) .form {
+  --erro: #ff9592;
+}
+
+.campoBloco {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form .rotCampo {
+  font-size: 10px;
+}
+
+/* ---------------------------------------------------------------- placa */
+
+.placaBloco {
+  display: flex;
+  flex-direction: column;
+}
+
+.form .placa {
+  font: 600 17px var(--inter);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.form .placa::placeholder {
+  text-transform: none;
+}
+
+/* A lista de placas sugere enquanto digita; a setinha do Chrome some para o campo ficar como na prévia. */
+.placa::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+
+.form .invalido {
+  border-color: var(--erro);
+}
+
+.form textarea:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+
+.placaBloco .erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--erro);
+}
+
+.erro svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.resultado:not(:empty) {
+  margin-top: 10px;
+}
+
+.achado {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: var(--g2);
+}
+
+.achadoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.achadoTexto strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.achadoTexto span {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--mt);
+}
+
+.novoIcone {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border: 1px solid var(--ln);
+  background: var(--g2);
+  color: var(--tx);
+}
+
+/* ---------------------------------------------------------------- relato */
+
+.form .relato {
+  height: auto;
+  min-height: 78px;
+  padding: 12px 14px;
+  resize: none;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- mecânico */
+
+.mecs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.form .mec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 3px;
+  border: 1px solid var(--ln);
+  background: var(--g2);
+  color: var(--tx);
+  font: 500 13.5px var(--inter);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form .mec:hover {
+  border-color: var(--acc);
+}
+
+.form .mec[aria-checked="true"] {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- km e previsão */
+
+.dupla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.nota {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mt);
+}
+
+.cancelar.cancelar {
+  border-color: var(--ln);
+}
+
+.cancelar.cancelar:hover {
+  border-color: var(--acc);
+}
+
+@media (max-width: 420px) {
+  .mecs {
+    gap: 6px;
+  }
+
+  .form .mec {
+    gap: 8px;
+    padding: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form .mec {
+    transition: none;
+  }
+}

@@ -1,0 +1,789 @@
+/* Pátio na direção B do Claude Design (12/12): etapas no alto, "Pedem você agora" com o Gol em
+   destaque e "No ritmo" em grade. Peças em patioPartes.tsx, usadas no computador e no celular. */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-top: 72px;
+  box-sizing: border-box;
+}
+
+.heroTexto {
+  display: flex;
+  flex-direction: column;
+}
+
+.h1 {
+  margin-top: 22px !important;
+  font-size: 84px;
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.h1:focus {
+  outline: none;
+}
+
+.resumo {
+  margin-top: 16px !important;
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--tx) 55%, var(--mt));
+}
+
+.resumo strong {
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------------- etapas */
+
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 44px;
+}
+
+.etapa {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 18px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--g);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: var(--hl);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Mesmo traço dos cartões, na cor da foto do fundo. */
+.etapa::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--luz-fundo, var(--cor));
+}
+
+.etapa .etapaQtd {
+  font-size: 36px;
+  color: var(--tx);
+}
+
+@media (hover: hover) {
+  .etapa:hover {
+    background: var(--gh);
+  }
+}
+
+.etapaAtiva {
+  border-color: var(--gb);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.etapaAtiva .etapaQtd,
+.etapaAtiva :global(*) {
+  color: var(--tx);
+}
+
+/* ---------------------------------------------------------------- seções */
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 64px;
+}
+
+.secaoRitmo {
+  padding-top: 72px;
+}
+
+.titulo2 {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.titulo2 span {
+  color: var(--mt);
+}
+
+/* Etapa escolhida no alto: os outros cartões apagam o conteúdo e deixam o vidro e a linha de cor. */
+.cartaoB > * {
+  transition: opacity 0.3s ease;
+}
+
+.apagado > * {
+  opacity: 0.28;
+}
+
+.legenda,
+.legendaP {
+  font-size: 14px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--tx) 55%, var(--mt));
+}
+
+.legendaP {
+  font-size: 13px;
+}
+
+.legenda strong,
+.legendaP strong {
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.etapaPonto {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--mt);
+  white-space: nowrap;
+}
+
+.etapaPonto i {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.tempo {
+  font-size: 12px;
+  color: var(--mt);
+}
+
+/* "Comece por aqui": o mesmo preenchimento neutro e a mesma luz da foto dos botões. */
+.selo {
+  padding: 6px 9px;
+  border-radius: 2px;
+  background: var(--acc-cheio);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--luz-fundo) 70%, transparent), 0 0 14px -3px color-mix(in oklab, var(--luz-fundo) 42%, transparent);
+  color: #fff;
+  font: 600 9.5px/1 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.feito {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--st-pronto) !important;
+}
+
+.nota {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+/* ---------------------------------------------------------------- pedem você */
+
+.destaques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.gol {
+  flex: 7 1 560px;
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 500px;
+}
+
+.golTexto {
+  box-sizing: border-box;
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 32px 32px 28px;
+}
+
+.golTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.golNome {
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.golMeta {
+  margin-top: 10px !important;
+  font-size: 15px;
+  color: color-mix(in srgb, var(--tx) 55%, var(--mt));
+}
+
+.golLegenda {
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--tx) 55%, var(--mt));
+}
+
+.golLegenda strong {
+  font-weight: 600;
+  color: var(--tx);
+}
+
+.golPessoas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pessoa > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.pessoa strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pessoa > span > span {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--mt);
+}
+
+.golAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* A foto ocupa o lado direito do painel; os cantos acompanham os do cartão. */
+.golFoto {
+  position: relative;
+  flex: 1 1 240px;
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: 0 3px 3px 0;
+}
+
+.golFoto .golFotoImg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.golFoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 20, 24, 0.6), rgba(18, 20, 24, 0) 45%);
+  pointer-events: none;
+}
+
+/* Fotos e vídeos do diagnóstico: botão de adicionar no canto, miniaturas e legenda embaixo. */
+.midiaAdd {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  background: rgba(18, 20, 24, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #f1f2f4;
+  font: 600 10.5px/1 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.midiaAdd:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(18, 20, 24, 0.74);
+}
+
+.midiaAdd:focus-visible {
+  outline: 2px solid #f1f2f4;
+  outline-offset: 2px;
+}
+
+/* No computador o botão é só o símbolo; o nome abre ao passar o mouse ou com o foco do teclado. */
+.midiaAddTexto {
+  max-width: 0;
+  overflow: hidden;
+  padding-block: 4px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), margin-left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease;
+}
+
+.midiaAdd:hover .midiaAddTexto,
+.midiaAdd:focus-visible .midiaAddTexto {
+  max-width: 240px;
+  margin-left: 10px;
+  opacity: 1;
+}
+
+.midiaAddCel {
+  gap: 8px;
+}
+
+.midiaRodape {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.midiaRodape > * {
+  pointer-events: auto;
+}
+
+.miniaturas {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.miniaturas::-webkit-scrollbar {
+  display: none;
+}
+
+.miniatura {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  background: #121418;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.miniatura:hover {
+  opacity: 1;
+}
+
+.miniatura[aria-pressed="true"] {
+  border-color: #f1f2f4;
+  box-shadow: 0 0 0 1px #f1f2f4;
+  opacity: 1;
+}
+
+.miniatura:focus-visible {
+  outline: 2px solid #f1f2f4;
+  outline-offset: 2px;
+}
+
+.miniatura .miniaturaImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+
+.miniaturaPlay {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  height: 0;
+  margin: auto;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 10px solid #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+.midiaLegenda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.midiaRemover {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(18, 20, 24, 0.62);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #f1f2f4;
+  cursor: pointer;
+}
+
+.midiaRemover:hover {
+  background: rgba(18, 20, 24, 0.86);
+}
+
+.midiaRemover:focus-visible {
+  outline: 2px solid #f1f2f4;
+  outline-offset: 2px;
+}
+
+.midiaEntrada {
+  display: none;
+}
+
+/* Celular: folha que sobe de baixo com tirar foto, gravar vídeo ou escolher da galeria. */
+.folha {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tx);
+}
+
+.folha::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.folha[open] {
+  animation: folhaSobe 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes folhaSobe {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.folhaCorpo {
+  display: flex;
+  flex-direction: column;
+  margin: 0 10px calc(10px + env(safe-area-inset-bottom));
+  padding: 18px 12px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  background: rgba(24, 26, 31, 0.84);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 -12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.folhaTitulo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 !important;
+  padding: 0 10px 12px;
+}
+
+.folhaTitulo strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.folhaTitulo span {
+  font-size: 13px;
+  color: var(--mt);
+}
+
+.folhaOpcao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 0 10px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--tx);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folhaOpcao:active,
+.folhaOpcao:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.folhaCancelar {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.pedem {
+  flex: 5 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.pede {
+  flex: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px 14px;
+}
+
+.pedeTopo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pedeNome {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pedeNome strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pedeNome span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--mt);
+}
+
+.pedeTopo .etapaPonto {
+  margin-left: auto;
+}
+
+.pedeRodape {
+  margin-top: auto;
+}
+
+.pedeRodape :global(button) {
+  min-height: 44px;
+}
+
+/* ---------------------------------------------------------------- no ritmo */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 20px;
+}
+
+.ritmo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px 18px;
+}
+
+.ritmoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ritmoModelo {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ritmoLinha {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mt);
+}
+
+.ritmoMec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--tx) 55%, var(--mt));
+}
+
+/* ---------------------------------------------------------------- celular (CelPatio) */
+
+.celResumo {
+  margin-top: 0 !important;
+  font-size: 15px;
+}
+
+/* As etapas viram uma faixa que rola para os lados, como os cartões do celular. */
+.celEtapas {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 6px 18px 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 18px;
+  scrollbar-width: none;
+}
+
+.celEtapas::-webkit-scrollbar {
+  display: none;
+}
+
+.celEtapas::after {
+  content: "";
+  flex: 0 0 8px;
+}
+
+.celEtapas > .etapa {
+  flex: 0 0 142px;
+  scroll-snap-align: start;
+}
+
+.celEtapas .etapaQtd {
+  font-size: 30px;
+}
+
+.celSecao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px 14px 0;
+}
+
+.celSecao .titulo2 {
+  padding: 0 4px;
+  font-size: 24px;
+}
+
+.celSecao .gol {
+  flex: none;
+  min-height: 0;
+}
+
+.celSecao .golTexto {
+  padding: 24px 20px 22px;
+}
+
+.celSecao .golNome {
+  font-size: 38px;
+}
+
+.celSecao .golFoto {
+  min-height: 250px;
+  border-radius: 0 0 3px 3px;
+}
+
+.celSecao .golFoto::after {
+  background: linear-gradient(180deg, rgba(18, 20, 24, 0.55), rgba(18, 20, 24, 0) 40%);
+}
+
+.celSecao .pede {
+  flex: none;
+  padding: 20px 18px 12px;
+}
+
+.celSecao .grade {
+  gap: 14px;
+}
+
+@media (max-width: 1100px) {
+  .etapas:not(.celEtapas) {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartaoB > *,
+  .etapa,
+  .etapa::before,
+  .midiaAddTexto,
+  .miniatura {
+    transition: none;
+  }
+
+  .folha[open] {
+    animation: none;
+  }
+}

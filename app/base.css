@@ -1,0 +1,247 @@
+/* Shared resets, tokens and accessibility only. Landing styles load through Home.tsx. */:root {
+  --page: #f4f7fb;
+  --paper: #ffffff;
+  --paper-soft: #f8fafc;
+  --ink: #101522;
+  --ink-soft: #202b3d;
+  --muted: #667085;
+  --faint: #98a2b3;
+  --line: #dde5f0;
+  --line-strong: #c7d2e2;
+  --blue: #235cff;
+  --blue-soft: #eaf0ff;
+  --green: #098c6c;
+  --green-soft: #e8f8f2;
+  --warm: #d8b56d;
+  --danger: #b54747;
+  --danger-soft: #fff1f1;
+  --radius: 14px;
+  --radius-small: 10px;
+  --story-glass-surface: rgba(255, 255, 255, 0.08);
+  --story-glass-border: rgba(255, 255, 255, 0.28);
+  --story-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 40px rgba(3, 8, 20, 0.16);
+  --story-glass-filter: blur(6px) saturate(150%);
+  --shadow: 0 24px 80px rgba(16, 21, 34, 0.1);
+  --max: 1180px;
+  --edge: clamp(1rem, 4vw, 3rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-montserrat), Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --edge: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+:root {
+  --radius: 8px;
+  --radius-small: 6px;
+  --motion-fast: 160ms;
+  --motion-base: 280ms;
+  --motion-slow: 560ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root {
+  --glass-surface: rgba(255, 255, 255, 0.68);
+  --glass-surface-strong: rgba(255, 255, 255, 0.8);
+  --glass-surface-dark: rgba(10, 13, 19, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-border-dark: rgba(255, 255, 255, 0.24);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    inset 0 -1px 0 rgba(16, 21, 34, 0.05),
+    0 18px 48px rgba(16, 21, 34, 0.12);
+  --glass-shadow-dark:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 20px 50px rgba(0, 0, 0, 0.22);
+}
+:root {
+  --page: #f3f6fc;
+  --paper: #ffffff;
+  --paper-soft: #f7f9fd;
+  --ink: #101522;
+  --ink-soft: #202b3d;
+  --muted: #667085;
+  --faint: #98a2b3;
+  --line: #dce4f2;
+  --line-strong: #c5d1e4;
+  --blue: #235cff;
+  --blue-soft: #eaf0ff;
+  --accent-rgb: 35, 92, 255;
+  --section-muted: #f0f3f8;
+  --section-contact: #eaf0f8;
+  --hero-overlay: rgba(5, 8, 14, 0.64);
+  --glass-surface: rgba(247, 250, 255, 0.82);
+  --glass-surface-strong: rgba(249, 251, 255, 0.84);
+}
+:root {
+  --motion-slow: 700ms;
+  --section-space: clamp(5.5rem, 9vw, 8rem);
+  --section-space-mobile: 4.5rem;
+  --type-hero: clamp(3.1rem, 5.7vw, 5.8rem);
+  --type-section: clamp(2.25rem, 4vw, 3.7rem);
+  --type-card: clamp(1.25rem, 2vw, 1.65rem);
+  --glass-clear: var(--glass-surface);
+  --glass-soft: var(--glass-surface-strong);
+  --glass-tinted: rgba(var(--accent-rgb), 0.08);
+  --glass-smoked: rgba(8, 11, 17, 0.72);
+  --glass-solid: rgba(255, 255, 255, 0.94);
+  --glass-edge: rgba(255, 255, 255, 0.88);
+  --glass-edge-subtle: rgba(255, 255, 255, 0.52);
+  --glass-shadow-soft:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 16px 42px rgba(16, 21, 34, 0.08);
+  --glass-shadow-raised:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 22px 60px rgba(16, 21, 34, 0.12);
+}
+
+body {
+  background: var(--page);
+  transition: background-color var(--motion-slow) var(--ease-standard) 90ms;
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--ink);
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid rgba(var(--accent-rgb), 0.72);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --section-space: var(--section-space-mobile);
+    --type-hero: clamp(2.65rem, 12vw, 3.5rem);
+    --type-section: clamp(2.1rem, 10vw, 3rem);
+  }
+}
+:root {
+  --page: #ffffff;
+  --paper: #ffffff;
+  --paper-soft: #f7f7f8;
+  --section-muted: #f4f4f6;
+  --ink: #1b1e2b;
+  --ink-soft: #2b2e3a;
+  --muted: #6f7179;
+  --faint: #9799a1;
+  --line: #e5e5e8;
+  --line-strong: #d5d5d9;
+  --blue: #1b1e2b;
+  --blue-soft: #f0f0f2;
+  --accent-rgb: 27, 30, 43;
+  --green: #198754;
+  --green-soft: #edf8f1;
+  --radius: 16px;
+  --radius-small: 10px;
+  --shadow: 0 18px 52px rgba(27, 30, 43, 0.07);
+  --max: 1136px;
+  --edge: clamp(1.25rem, 4vw, 3rem);
+  --section-space: 8rem;
+  --section-space-mobile: 5rem;
+  --type-hero: 4.25rem;
+  --type-section: 3rem;
+  --type-card: 1.45rem;
+  --glass-clear: rgba(255, 255, 255, 0.76);
+  --glass-soft: rgba(255, 255, 255, 0.84);
+  --glass-tinted: rgba(27, 30, 43, 0.04);
+  --glass-smoked: rgba(18, 20, 28, 0.82);
+  --glass-solid: rgba(255, 255, 255, 0.96);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-shadow-soft:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 12px 36px rgba(27, 30, 43, 0.06);
+  --glass-shadow-raised:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 20px 56px rgba(27, 30, 43, 0.1);
+}
+
+html, body {
+  background: var(--page);
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-montserrat), Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1060px) {
+  :root {
+    --type-hero: 3.65rem;
+    --type-section: 2.65rem;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --section-space: var(--section-space-mobile);
+    --type-hero: 2.65rem;
+    --type-section: 2.1rem;
+    --type-card: 1.25rem;
+  }
+}
+:root {
+  --state-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --state-fast: 220ms;
+  --state-base: 360ms;
+}
+.skip-link { position: fixed; z-index: 2147483646; top: 0.75rem; left: 0.75rem; padding: 0.9rem 1.15rem; border-radius: 8px; background: #fff; color: #1b1e2b; font-weight: 650; transform: translateY(-200%); }
+.skip-link:focus { transform: none; outline: 3px solid #3456a0; outline-offset: 3px; }
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline: 3px solid #3456a0; outline-offset: 4px; }
+#conteudo:focus { outline: none; }
+:root { --muted: #5f6470; --faint: #626874; }

@@ -1,0 +1,882 @@
+/* Oficina Serra Alta — tokens dos temas e peças comuns. Vem da prévia v3 do Claude Design
+   (partes/estilo.css). Cada tela tem o próprio módulo só para o layout dela. */
+
+/* --luz-fundo registrada como cor: assim a troca de luz que acompanha a foto do fundo (Cena.tsx)
+   é uma transição só, em .raiz, herdada por tudo o que usa a luz (os traços dos cartões e a
+   iluminação dos botões), inclusive dentro de gradientes. */
+@property --luz-fundo {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b9d4ff;
+}
+
+.raiz {
+  --acc: #c2410c;
+  /* Preenchimento dos botões e selos de destaque: o laranja da oficina mais neutro (pedido de
+     12/12), com a saturação em 65% e um pouco mais escuro; o texto branco fica em 5,4:1. O que
+     muda com a foto do fundo é só a luz sobre eles (.btnAcc). */
+  --acc-cheio: #a35339;
+  /* Cor da luz da foto que está no fundo. Cena.tsx atualiza a cada troca; os traços no alto dos
+     cartões e a iluminação dos botões usam. */
+  --luz-fundo: #b9d4ff;
+  --archivo: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --inter: var(--font-inter), "Inter", system-ui, sans-serif;
+  --st-recebido: #8b95a5;
+  --st-diagnostico: #3b82f6;
+  --st-aguardando: #e8930c;
+  --st-servico: #8b5cf6;
+  --st-pronto: #22a55a;
+  --st-vencido: #e5484d;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  isolation: isolate;
+  background: var(--base);
+  color: var(--tx);
+  font: 400 15px/1.5 var(--inter);
+  -webkit-font-smoothing: antialiased;
+  transition: color 0.6s ease, background-color 0.6s ease, --luz-fundo 1.8s ease;
+}
+
+/* A faixa "Crivo studio" do celular fica antes da demo e tem os cantos de baixo arredondados: o
+   que aparece atrás deles é o fundo da página. Com a oficina aberta, a página inteira (inclusive o
+   que o celular mostra ao puxar além do topo) fica no mesmo escuro da demo, sem a faixa branca. */
+:global(html):has(.raiz),
+:global(html):has(.raiz) :global(body) {
+  background: #0b0c0e;
+}
+
+.escuro {
+  --tx: #f1f2f4;
+  --mt: #a9b0bb;
+  --ln: rgba(255, 255, 255, 0.13);
+  --g: rgba(18, 20, 24, 0.52);
+  --g2: rgba(18, 20, 24, 0.38);
+  --g3: rgba(16, 18, 22, 0.78);
+  --gb: rgba(255, 255, 255, 0.11);
+  --hl: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --gs: 0 30px 60px -28px rgba(0, 0, 0, 0.85);
+  --gh: rgba(24, 27, 32, 0.64);
+  --inv: #0e1116;
+  --base: #0b0c0e;
+  --escurecer: rgba(5, 6, 8, 0.55);
+  --barra: rgba(14, 16, 19, 0.72);
+  --listra: rgba(255, 255, 255, 0.06);
+  --ok-fundo: rgba(34, 165, 90, 0.2);
+  --aviso-fundo: rgba(232, 147, 12, 0.16);
+  --aviso-borda: rgba(232, 147, 12, 0.45);
+  color-scheme: dark;
+}
+
+.raiz a {
+  color: inherit;
+}
+
+.raiz :where(h1, h2, h3, p, ol, ul) {
+  margin: 0;
+}
+
+.raiz :where(button, input) {
+  font: inherit;
+  color: inherit;
+}
+
+.raiz :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+
+.raiz label:focus-within {
+  outline: none;
+}
+
+/* Conteúdo acima da cena */
+.palcoTela {
+  position: relative;
+  z-index: 1;
+  /* Segura a margem do último bloco dentro do fundo (sem isso ela vaza e aparece branco no fim). */
+  display: flow-root;
+}
+
+/* ---------------------------------------------------------------- cena (fundo em apresentação) */
+
+/* Fotos de automobilismo trocando devagar, fixas atrás de tudo. */
+.cena {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--base);
+  transition: opacity 1.2s ease, filter 1.2s ease;
+  animation: cenaEntra 0.9s ease backwards;
+}
+
+@keyframes cenaEntra {
+  from {
+    opacity: 0;
+  }
+}
+
+.cena[data-fase="entrada"] {
+  opacity: 0.32;
+  filter: blur(2px);
+}
+
+.cena[data-fase="login"] {
+  opacity: 0.55;
+  filter: blur(14px) brightness(0.7);
+}
+
+.cena[data-fase="carregando"],
+.cena[data-fase="abertura"] {
+  opacity: 0;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+.slideOn {
+  opacity: 1;
+}
+
+/* Zoom lento de câmera só na entrada, onde não há vidro por cima para redesenhar. */
+.cena[data-fase="entrada"] .slideOn {
+  animation: camera 9s linear both;
+}
+
+@keyframes camera {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.veu {
+  position: absolute;
+  inset: 0;
+}
+
+.cena[data-periodo="noite"] .veu {
+  background:
+    linear-gradient(90deg, rgba(7, 8, 10, 0.86) 0%, rgba(7, 8, 10, 0.5) 38%, rgba(7, 8, 10, 0.2) 70%),
+    linear-gradient(180deg, rgba(7, 8, 10, 0.45) 0%, rgba(7, 8, 10, 0.3) 30%, rgba(7, 8, 10, 0.62) 65%, rgba(7, 8, 10, 0.82) 100%);
+}
+
+.cena[data-fase="entrada"] .veu,
+.cena[data-fase="login"] .veu {
+  background: radial-gradient(ellipse at 50% 45%, rgba(5, 6, 7, 0.2) 0%, rgba(5, 6, 7, 0.62) 70%, rgba(5, 6, 7, 0.9) 100%);
+}
+
+/* A abertura fica num fundo quase preto. */
+.raiz[data-fase="entrada"],
+.raiz[data-fase="login"],
+.raiz[data-fase="carregando"],
+.raiz[data-fase="abertura"] {
+  background: #050607;
+}
+
+.raiz[data-fase="entrada"] .cena,
+.raiz[data-fase="login"] .cena {
+  background: #050607;
+}
+
+/* Sistema por trás do desligamento. */
+.desfocado {
+  filter: blur(6px) brightness(0.5);
+  transition: filter 1.2s ease;
+}
+
+/* A entrada dos cartões e blocos do sistema fica em componentes/revelar.ts. */
+
+/* ---------------------------------------------------------------- materiais e texto */
+
+/* Vidro limpo: sem contorno nem sombra pesada, só o brilho fino no alto. Diálogos e avisos
+   acrescentam a sombra nos próprios estilos. */
+.vidro {
+  background: var(--g);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid transparent;
+  box-shadow: var(--hl);
+  border-radius: 4px;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Luz nas bordas (componentes/luzBordas.ts): o cartão fica apagado até a luz dar a volta na borda;
+   depois o vidro acende (--luz-vidro) e o conteúdo aparece (--luz-texto). O conteúdo usa filter, e
+   não opacity, para não apagar a opacidade própria de algum filho. Sem o script, os dois valem 1. */
+.vidro[data-luz] {
+  opacity: var(--luz-vidro, 1);
+}
+
+.vidro[data-luz] > * {
+  filter: opacity(var(--luz-texto, 1));
+}
+
+/* Cartão com a linha de cor no alto (--cor), que se estende ao passar o mouse. */
+.linha {
+  position: relative;
+}
+
+/* O traço no alto do cartão segue a cor da foto do fundo (--luz-fundo) e muda junto com ela, no
+   ritmo do esmaecimento das fotos (pedido de 12/12). A etapa de cada carro continua no ponto colorido
+   ao lado do nome da etapa; --cor segue valendo para a luz que corre a borda. */
+.linha::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--luz-fundo, var(--cor, var(--acc)));
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .linha:hover {
+    transform: translateY(-3px);
+    background: var(--gh);
+  }
+
+  .linha:hover::before {
+    width: calc(100% - 40px);
+  }
+
+  /* Ao subir 3 px, o cartão saía de baixo do cursor parado na borda de baixo: o hover caía, o
+     cartão descia, o hover voltava, e a linha piscava. Esta faixa invisível sobe junto com o
+     cartão e continua cobrindo a borda de antes. */
+  .linha::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 4px;
+  }
+}
+
+/* Ponto de alerta pulsando. */
+.pulso {
+  animation: pulsar 1.6s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(229, 72, 77, 0);
+  }
+}
+
+.rot {
+  font: 600 11px/1.35 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mt);
+}
+
+.disp {
+  font-family: var(--archivo);
+  font-stretch: 115%;
+}
+
+.titulo {
+  font: 300 clamp(44px, 6vw, 76px) / 1 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: -0.02em;
+}
+
+.num {
+  font: 300 34px/1 var(--archivo);
+  font-stretch: 115%;
+  font-variant-numeric: tabular-nums;
+}
+
+.etq {
+  padding: 6px 10px;
+  border-radius: 2px;
+  background: var(--g);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.fraco {
+  color: var(--mt);
+}
+
+/* ---------------------------------------------------------------- botões e links */
+
+.btn {
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 2px;
+  font: 600 12px/1 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn svg,
+.lnk svg {
+  flex: none;
+}
+
+/* Botão de destaque: o preenchimento é fixo e neutro (--acc-cheio); o que muda com a foto do fundo
+   é só a iluminação, na cor da luz dela (--luz-fundo): um brilho que desce do alto e some antes do
+   texto, o fio de luz na borda de cima e um halo em volta. A troca acompanha o esmaecimento das
+   fotos (a transição de --luz-fundo está em .raiz). */
+.btnAcc {
+  background-color: var(--acc-cheio);
+  background-image: linear-gradient(180deg, color-mix(in oklab, var(--luz-fundo) 30%, transparent), transparent 46%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--luz-fundo) 70%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--luz-fundo) 14%, transparent),
+    0 0 26px -3px color-mix(in oklab, var(--luz-fundo) 52%, transparent);
+  color: #fff !important;
+}
+
+.btnAcc:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btnLin {
+  background: transparent;
+  border: 1px solid var(--tx);
+  color: var(--tx);
+}
+
+.btnVid {
+  background: var(--g2);
+  border: 1px solid var(--ln);
+  color: var(--tx);
+}
+
+.btnVid:hover,
+.btnLin:hover {
+  border-color: var(--acc);
+}
+
+.btnP {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 10.5px;
+}
+
+.lnk {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 11px/1.35 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--tx);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lnk svg {
+  color: var(--acc);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.lnk:hover svg {
+  transform: translateX(4px);
+}
+
+.lnkVolta:hover svg {
+  transform: translateX(-4px);
+}
+
+/* ---------------------------------------------------------------- seletores */
+
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: var(--g2);
+}
+
+.seg button {
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  font: 600 10.5px/1 var(--archivo);
+  font-stretch: 112%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mt);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.seg button:hover {
+  color: var(--tx);
+}
+
+.seg button[aria-checked="true"],
+.seg button[aria-pressed="true"] {
+  background: var(--tx);
+  color: var(--inv);
+}
+
+.segM button {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--ln);
+  border-radius: 2px;
+  background: var(--g2);
+  font: 600 9.5px/1 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tx);
+  white-space: nowrap;
+}
+
+.chip i {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
+
+button.chip {
+  cursor: pointer;
+  height: 34px;
+  padding: 0 12px;
+}
+
+button.chip span {
+  color: var(--mt);
+  font-weight: 600;
+}
+
+button.chip[aria-pressed="true"] {
+  background: var(--tx);
+  border-color: var(--tx);
+  color: var(--inv);
+}
+
+button.chip[aria-pressed="true"] span {
+  color: var(--inv);
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------------- placa, avatar e peças */
+
+/* Placa (pedido de 12/12, direção A da prévia no Claude Design): uma peça do vidro, com fundo
+   translúcido, letras claras na fonte dos rótulos e só o fio azul do Mercosul no alto. O recuo do
+   texto compensa o espaçamento que sobra depois da última letra, para a placa ficar centrada. */
+.placa {
+  display: inline-flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-width: 84px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  color: var(--tx);
+  overflow: hidden;
+  font: 600 12px/1 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+.placa i {
+  display: block;
+  height: 2px;
+  background: #3d72e6;
+}
+
+.placa b {
+  display: block;
+  padding: 5px 9px 6px;
+  font-weight: 600;
+  text-indent: 0.16em;
+}
+
+.placaG {
+  min-width: 96px;
+  font-size: 13px;
+}
+
+.placaG b {
+  padding: 6px 10px 7px;
+}
+
+.placaXl {
+  min-width: 164px;
+  font-size: 21px;
+}
+
+.placaXl i {
+  height: 3px;
+}
+
+.placaXl b {
+  padding: 9px 16px 10px;
+}
+
+.av {
+  display: block;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 3px;
+  background: #9aa0a8;
+  border: 1px solid var(--gb);
+  box-sizing: border-box;
+}
+
+.secH {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fio {
+  flex: 1;
+  height: 1px;
+  background: var(--ln);
+}
+
+.campo {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: var(--g2);
+  color: var(--tx);
+  font: 400 15px var(--inter);
+}
+
+.campo::placeholder {
+  color: var(--mt);
+}
+
+.fotoVazia {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg, var(--ln) 0 10px, transparent 10px 20px), var(--g2);
+  text-align: center;
+  font: 600 9.5px/1.4 var(--archivo);
+  font-stretch: 115%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mt);
+}
+
+.fotoDiag {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border: 1px solid var(--ln);
+  border-radius: 3px;
+  background: var(--g2);
+}
+
+.bolha {
+  padding: 16px 18px;
+  border-radius: 4px;
+  background: rgba(34, 165, 90, 0.14);
+  border: 1px solid rgba(34, 165, 90, 0.34);
+}
+
+.esq {
+  display: block;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ln) 0%, var(--gb) 50%, var(--ln) 100%);
+}
+
+.selo {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 2px;
+  background: var(--acc-cheio);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--luz-fundo) 70%, transparent), 0 0 10px -2px color-mix(in oklab, var(--luz-fundo) 40%, transparent);
+  color: #fff;
+  font: 600 11px/20px var(--inter);
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* Cartões clicáveis (carros, lembretes): a borda acende na luz da foto do fundo, a mesma do contorno
+   dos cartões em destaque (pedido de 12/12). */
+.clicavel {
+  cursor: pointer;
+  transition: border-color 0.2s ease, opacity 0.3s ease, transform 0.2s ease;
+}
+
+.clicavel:hover {
+  border-color: var(--luz-fundo) !important;
+}
+
+.destaque {
+  background: rgba(194, 65, 12, 0.16) !important;
+}
+
+@media (hover: hover) {
+  .destaque:hover {
+    background: rgba(194, 65, 12, 0.22) !important;
+  }
+}
+
+.somenteLeitor {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------- moldura das telas do computador */
+
+.pad {
+  padding-left: 56px;
+  padding-right: 56px;
+}
+
+.miolo {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .pad {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .seg span {
+    display: none;
+  }
+}
+
+/* Troca de tela: só um fade curto (nada de dissolve em pontos). */
+@keyframes entrar {
+  from {
+    opacity: 0;
+  }
+}
+
+.tela {
+  /* "backwards", não "both": uma opacidade preenchida no fim mantém um contexto de empilhamento
+     e o vidro dos filhos deixa de desfocar o fundo. */
+  animation: entrar 0.28s ease backwards;
+}
+
+/* Troca de tela pela navbar (pedido de 12/12): a atual desliza para um lado e a próxima entra pelo
+   outro, sobre a foto do fundo, que fica parada. Só transform: opacidade num bloco tiraria o
+   desfoque do vidro dos cartões durante o deslize. `data-entra` e `data-saindo` dizem de que lado
+   vem a tela nova; a que sai vai para o lado oposto. */
+.mesa {
+  position: relative;
+}
+
+.mesa[data-deslizando] {
+  overflow: clip;
+}
+
+.sai {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.tela[data-entra="direita"] {
+  animation: daDireita 0.6s cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+
+.tela[data-entra="esquerda"] {
+  animation: daEsquerda 0.6s cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+
+.tela[data-saindo="direita"] {
+  animation: paraEsquerda 0.6s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+.tela[data-saindo="esquerda"] {
+  animation: paraDireita 0.6s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@keyframes daDireita {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes daEsquerda {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes paraEsquerda {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes paraDireita {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raiz,
+  .cena,
+  .vidro,
+  .btn,
+  .seg button,
+  .lnk svg,
+  .clicavel,
+  .linha::before {
+    transition: none;
+  }
+
+  .tela,
+  .tela[data-entra],
+  .tela[data-saindo],
+  .pulso,
+  .cena,
+  .cena[data-fase="entrada"] .slideOn {
+    animation: none;
+  }
+
+  .slide {
+    transition: none;
+  }
+}
+
+/* Barra de rolagem da página, só enquanto a demo está aberta: trilho na cor da base e alça
+   fina e clara que acende no laranja, como a do quadro do pátio. No Chrome, `scrollbar-color`
+   anularia as regras ::-webkit-scrollbar, por isso ela fica só para o Firefox. */
+html:has(.raiz) {
+  color-scheme: dark;
+}
+
+@supports (-moz-appearance: none) {
+  html:has(.raiz) {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.28) #0b0c0e;
+  }
+}
+
+html:has(.raiz)::-webkit-scrollbar {
+  width: 12px;
+}
+
+html:has(.raiz)::-webkit-scrollbar-track {
+  background: #0b0c0e;
+}
+
+html:has(.raiz)::-webkit-scrollbar-thumb {
+  border: 3px solid #0b0c0e;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.24) padding-box;
+}
+
+html:has(.raiz)::-webkit-scrollbar-thumb:hover,
+html:has(.raiz)::-webkit-scrollbar-thumb:active {
+  background-color: var(--acc, #c2410c);
+}
+
+html:has(.raiz)::-webkit-scrollbar-button,
+html:has(.raiz)::-webkit-scrollbar-corner {
+  display: none;
+}
+
+/* Conteúdo do computador: começa abaixo da zona da navbar. */
+.mesa {
+  padding-top: 72px;
+}
+
+/* Teto da navbar (TetoCena): a foto do fundo por cima do conteúdo, só no alto, apagando para baixo.
+   Só aparece com a navbar e depois que o vídeo da apresentação já saiu (--p). */
+.cena.teto {
+  z-index: 15;
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  -webkit-mask-image: linear-gradient(180deg, #000 52px, transparent 116px);
+  mask-image: linear-gradient(180deg, #000 52px, transparent 116px);
+}
+
+.cena.tetoOn {
+  opacity: clamp(0, calc((var(--p, 1) - 0.6) * 2.5), 1);
+}

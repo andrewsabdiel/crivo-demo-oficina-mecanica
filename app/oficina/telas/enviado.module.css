@@ -1,0 +1,223 @@
+/* Orçamento enviado: resumo da OS à esquerda, celular do Paulo à direita. */
+
+.pagina {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+  padding-top: 44px;
+  padding-bottom: 56px;
+}
+
+.principal {
+  flex: 1 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.aviso {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 22px 26px;
+}
+
+.avisoOk {
+  border-color: var(--st-pronto);
+  box-shadow: var(--hl), 0 0 0 1px var(--st-pronto), var(--gs);
+}
+
+.avisoIcone {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.avisoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.avisoTexto strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.avisoTexto p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mt);
+}
+
+.avisoTexto .forte {
+  color: var(--tx);
+}
+
+.avisoAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 10px;
+}
+
+.orcamento {
+  padding: 26px 30px 12px;
+}
+
+.orcTopo {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+}
+
+.orcTitulo {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grupo {
+  display: block;
+  padding: 16px 0 10px;
+  border-top: 1px solid var(--ln);
+  font-size: 10px;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px 84px;
+  gap: 16px;
+  align-items: center;
+  padding: 13px 0;
+  border-top: 1px solid var(--ln);
+  font-size: 14.5px;
+}
+
+.grupo + .linha,
+.lista > .linha:first-child {
+  border-top: 0;
+}
+
+.nome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.marca {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+}
+
+.tipo {
+  color: var(--mt);
+  font-size: 13.5px;
+}
+
+.preco {
+  text-align: right;
+  font-weight: 600;
+}
+
+.depois .preco,
+.depois .nome {
+  color: var(--mt);
+}
+
+.situacao {
+  font-size: 12px;
+  color: var(--mt);
+  font-weight: 500;
+}
+
+.rodape {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0 14px;
+  border-top: 1px solid var(--ln);
+}
+
+.rodape strong:first-child {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rodape strong:last-child {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- celular ao lado */
+
+.lateral {
+  flex: 0 0 410px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.rotCel {
+  padding: 6px 10px;
+  border-radius: 2px;
+  background: var(--g);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.moldura {
+  padding: 10px;
+  border-radius: 52px;
+  background: #0b0d10;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 40px 80px -20px rgba(0, 0, 0, 0.55);
+}
+
+.visor {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  border-radius: 42px;
+  overflow: hidden;
+  background: #0b0d10;
+  isolation: isolate;
+}
+
+.legendaCel {
+  max-width: 360px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mt);
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .lateral {
+    flex: 1 1 100%;
+  }
+}

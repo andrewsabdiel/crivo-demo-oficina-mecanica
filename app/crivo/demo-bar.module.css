@@ -1,0 +1,79 @@
+/* Same look as the strip the physiotherapy demo already had; only the colors change per demo. */
+.bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: var(--demo-bar-height, 3.75rem);
+  padding: 0 max(1.25rem, calc((100vw - 1180px) / 2));
+  border-radius: 0 0 1.25rem 1.25rem;
+  background: var(--bar-bg);
+  color: var(--bar-fg);
+  font: 500 0.65rem/1.2 var(--font-inter), Arial, sans-serif;
+}
+
+.label {
+  padding-left: 1.25rem;
+  border-left: 1px solid color-mix(in srgb, var(--bar-fg) 55%, transparent);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  margin-left: auto;
+  padding: 0 1rem;
+  border: 1px solid color-mix(in srgb, var(--bar-fg) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bar-fg) 12%, transparent);
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back span {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.back:hover {
+  border-color: var(--bar-fg);
+  background: var(--bar-fg);
+  color: var(--bar-bg);
+}
+
+.back:hover span {
+  transform: translateX(-3px);
+}
+
+.back:focus-visible {
+  outline: 3px solid var(--bar-fg);
+  outline-offset: 3px;
+}
+
+.phoneOnly {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .bar {
+    gap: 0.75rem;
+  }
+
+  .label {
+    display: none;
+  }
+
+  .phoneOnly {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back span {
+    transition: none;
+  }
+}
